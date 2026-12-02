@@ -11,7 +11,8 @@
     "profile": "Profil",
     "signOut": "Keluar",
     "login": "Masuk",
-    "settings": "Pengaturan"
+    "settings": "Pengaturan",
+    "astryxDemo": "Demo Astryx"
   },
   "auth": {
     "email": "Email",
@@ -523,5 +524,17 @@
     "imageTooLarge": "Ukuran gambar harus di bawah {max} MB.",
     "uploadFailed": "Gagal mengunggah gambar.",
     "label": "Editor teks kaya"
+  },
+  "astryxDemo": {
+    "title": "Demo Astryx",
+    "subtitle": "Token sistem dari tema neutral Astryx, ditampilkan lewat jembatan Tailwind.",
+    "surfaces": "Permukaan",
+    "surfacesHint": "Peran latar beserta warna teks pasangannya.",
+    "status": "Status",
+    "type": "Skala huruf",
+    "typeHint": "Figtree pada kepadatan aplikasi (root 15px).",
+    "sample": "Contoh teks tampilan",
+    "shape": "Bentuk",
+    "elevation": "Elevasi"
   }
 }

@@ -65,16 +65,23 @@ export default defineNuxtConfig({
       // tag priority than app.head, so this wins). Canonical/OG injection
       // from mergeWithSiteConfig is unaffected.
       titleTemplate: '%s',
+      // Scopes the Astryx token layer (its theme CSS uses
+      // @scope ([data-astryx-theme="neutral"])) to the whole document,
+      // including reka-ui portals, from the first SSR paint. Unlike
+      // data-theme this attribute is static, so SSR'ing it is safe.
+      htmlAttrs: { 'data-astryx-theme': 'neutral' },
       // NOTE: do NOT put `data-theme` in htmlAttrs. SSR'ing a static
       // `data-theme="light"` here makes unhead re-assert it during hydration,
       // clobbering whatever the anti-FOUC script below resolved pre-paint —
       // every reload landed on light even with dark/system mode. The inline
-      // script (synchronous, in <head>) sets the attribute before first paint,
-      // and :root in main.css already defaults to the light tokens, so the
-      // attribute is simply absent from the SSR'd HTML.
-      // Type system: Google Sans (UI) + Poppins (headings, see the heading
-      // rule in main.css). UI icons are local Lucide Vue components, so no
-      // icon font needs to load before rendering.
+      // script (synchronous, in <head>) sets the attribute before first paint;
+      // without it the Astryx reset's color-scheme: light dark follows the OS
+      // until the script runs.
+      // Type system: Figtree, the Astryx neutral theme's family (same source
+      // as @astryxdesign/theme-neutral/fonts.css; linked here rather than
+      // @imported from main.css so the remote import never lands mid-sheet).
+      // UI icons are local Lucide Vue components, so no icon font needs to
+      // load before rendering.
       // Favicon links are NOT static here — app.vue sets them reactively so an
       // uploaded branding favicon (Settings → Branding) wins once set.
       link: [
@@ -82,7 +89,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap',
         },
       ],
       script: [
@@ -91,7 +98,7 @@ export default defineNuxtConfig({
           // before first paint so the scheme never flashes on reload. Mirrors
           // useTheme.ts: reads the persisted 'theme-mode' (legacy 'theme'
           // resolved values are migrated), system falls back to
-          // prefers-color-scheme. Keeps data-theme (the MD3 scheme selector)
+          // prefers-color-scheme. Keeps data-theme (drives the Astryx color-scheme)
           // and .dark (legacy utilities) in lockstep — see useTheme.ts.
           innerHTML:
             "(function(){try{var m=localStorage.getItem('theme-mode');if(m!=='light'&&m!=='dark'&&m!=='system'){var l=localStorage.getItem('theme');m=(l==='dark'||l==='light')?l:'system';}var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.classList.toggle('dark',d);}catch(e){}})();",

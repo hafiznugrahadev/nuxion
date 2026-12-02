@@ -85,6 +85,8 @@
       "name": "@nuxion/web",
       "version": "0.1.0",
       "dependencies": {
+        "@astryxdesign/core": "0.7.0",
+        "@astryxdesign/theme-neutral": "0.7.0",
         "@lucide/vue": "^1.54.0",
         "@nuxion/shared-types": "workspace:*",
         "@nuxtjs/i18n": "^10.4.0",

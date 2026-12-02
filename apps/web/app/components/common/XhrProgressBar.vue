@@ -26,7 +26,7 @@ const active = computed(() => navigationLoading.value || xhrPending.value > 0);
   z-index: 9999;
   height: 2px;
   pointer-events: none;
-  background: var(--primary);
+  background: var(--color-text-primary);
   transform-origin: 0 50%;
   transform: scaleX(0);
   opacity: 0;

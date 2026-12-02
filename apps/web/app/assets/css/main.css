@@ -97,13 +97,19 @@
   --color-inverse-on-surface: var(--color-on-accent);
   --color-inverse-primary: var(--color-on-accent);
   --color-outline: var(--color-text-secondary);
-  --color-outline-variant: var(--color-border);
+  /* --color-border is already a low-alpha tint, so call sites that add an
+     opacity modifier (border-outline-variant/30) would vanish; use the
+     opaque emphasized border. */
+  --color-outline-variant: var(--color-border-emphasized);
   --color-scrim: var(--color-overlay);
 
   /* Status pairs: the bridge owns success/error/warning fills and their
      on-colors; MD3 has no info role, so it maps to the blue hue token. */
   --color-success-foreground: var(--color-on-success);
-  --color-warning-foreground: var(--color-on-warning);
+  /* The neutral theme's --color-warning is a text color (#4b3900 light,
+     #f8d36a dark) and --color-on-warning is a fixed #111 meant for its
+     badge fill, so pair the fill with on-accent instead (11:1 and 12:1). */
+  --color-warning-foreground: var(--color-on-accent);
   --color-info: var(--color-blue-vivid);
   --color-info-foreground: var(--color-on-accent);
 

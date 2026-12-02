@@ -24,7 +24,11 @@ const surfaces = [
 
 const status = [
   { name: 'success', fill: 'bg-success text-on-success', soft: 'bg-success-muted text-primary' },
-  { name: 'warning', fill: 'bg-warning text-on-warning', soft: 'bg-warning-muted text-primary' },
+  {
+    name: 'warning',
+    fill: 'bg-warning text-warning-foreground',
+    soft: 'bg-warning-muted text-primary',
+  },
   { name: 'error', fill: 'bg-error text-on-error', soft: 'bg-error-muted text-primary' },
 ];
 

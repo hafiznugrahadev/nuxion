@@ -17,7 +17,7 @@ const delegatedProps = computed(() => {
   <AlertDialogTitle
     data-slot="alert-dialog-title"
     v-bind="delegatedProps"
-    :class="cn('text-lg font-semibold text-on-surface', props.class)"
+    :class="cn('text-lg font-semibold text-primary', props.class)"
   >
     <slot />
   </AlertDialogTitle>

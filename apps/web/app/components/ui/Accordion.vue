@@ -17,8 +17,8 @@ export interface AccordionItemDef {
 }
 
 /**
- * MD3 expandable list: outlined cards (12dp) that expand in place; the
- * chevron rotates 180 degrees with the emphasized easing.
+ * Astryx expandable list: bordered cards (12px) that expand in place; the
+ * chevron rotates 180 degrees.
  */
 const props = withDefaults(
   defineProps<{
@@ -36,24 +36,24 @@ const props = withDefaults(
       v-for="item in items"
       :key="item.value"
       :value="item.value"
-      class="overflow-hidden rounded-lg border border-outline-variant bg-card"
+      class="overflow-hidden rounded-lg border border-border bg-card"
     >
       <AccordionHeader class="flex">
         <AccordionTrigger
-          class="group flex flex-1 items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-on-surface transition-colors hover:bg-on-surface/4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          class="group flex flex-1 items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-(--color-accent) focus-visible:-outline-offset-2 transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))]"
         >
           {{ item.title }}
           <AppIcon
             name="expand_more"
             :size="20"
-            class="shrink-0 text-on-surface-variant transition-transform duration-200 ease-emphasized group-data-[state=open]:rotate-180"
+            class="shrink-0 text-secondary transition-transform duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none group-data-[state=open]:rotate-180"
           />
         </AccordionTrigger>
       </AccordionHeader>
       <AccordionContent
-        class="overflow-hidden text-sm text-on-surface-variant data-[state=closed]:animate-[accordion-up_200ms_ease-emphasized] data-[state=open]:animate-[accordion-down_200ms_ease-emphasized]"
+        class="overflow-hidden text-sm text-secondary data-[state=closed]:animate-[accordion-up_200ms_var(--ease-emphasized)] data-[state=open]:animate-[accordion-down_200ms_var(--ease-emphasized)]"
       >
-        <div class="border-t border-outline-variant px-4 py-3.5">
+        <div class="border-t border-border px-4 py-3.5">
           <slot :name="`body-${item.value}`" :item="item">{{ item.content }}</slot>
         </div>
       </AccordionContent>

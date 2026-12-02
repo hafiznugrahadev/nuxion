@@ -4,8 +4,7 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 divider: outline-variant (decorative), never `outline` — see the MD3
- * color-roles guidance for outlines vs dividers.
+ * Astryx divider: hairline border color (decorative).
  */
 const props = withDefaults(
   defineProps<{
@@ -23,7 +22,7 @@ const props = withDefaults(
     :decorative="decorative"
     :class="
       cn(
-        'shrink-0 bg-outline-variant',
+        'shrink-0 bg-border',
         orientation === 'horizontal' ? 'h-px w-full' : 'w-px self-stretch',
         props.class,
       )

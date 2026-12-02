@@ -27,13 +27,13 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 <template>
   <AlertDialogPortal>
-    <AlertDialogOverlay data-slot="alert-dialog-overlay" class="fixed inset-0 z-[60] bg-scrim" />
+    <AlertDialogOverlay data-slot="alert-dialog-overlay" class="fixed inset-0 z-[60] bg-overlay" />
     <AlertDialogContent
       data-slot="alert-dialog-content"
       v-bind="{ ...$attrs, ...forwarded }"
       :class="
         cn(
-          'fixed left-1/2 top-1/2 z-[60] max-h-[90vh] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl bg-surface-container-high p-6 focus:outline-none',
+          'fixed left-1/2 top-1/2 z-[60] max-h-[90vh] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-xl bg-surface p-6 shadow-lg focus:outline-none',
           props.class,
         )
       "

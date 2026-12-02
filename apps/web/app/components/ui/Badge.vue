@@ -3,21 +3,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '~/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
+  'inline-flex h-5 max-w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border px-2 text-xs font-medium',
   {
     variants: {
       variant: {
-        // MD3 tonal pairs: filled role + its on-color.
-        default: 'border-transparent bg-primary text-primary-foreground',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground',
-        destructive: 'border-transparent bg-destructive text-destructive-foreground',
-        outline: 'border-outline text-foreground',
-        muted: 'border-transparent bg-muted text-muted-foreground',
-        // Status pills: tinted surface + status ink (same ink in both themes
-        // keeps AA contrast on the 10-15% tint).
-        success: 'border-transparent bg-success/12 text-success',
-        warning: 'border-transparent bg-warning/15 text-warning',
-        info: 'border-transparent bg-info/12 text-info',
+        // Astryx badge: semantic variants are solid fill + on-color pairs.
+        default: 'border-transparent bg-accent-bg text-on-accent',
+        secondary: 'border-transparent bg-neutral text-primary',
+        destructive: 'border-transparent bg-error text-on-error',
+        outline: 'border-border-strong text-primary',
+        muted: 'border-transparent bg-muted text-secondary',
+        success: 'border-transparent bg-success text-on-success',
+        warning: 'border-transparent bg-warning text-warning-foreground',
+        info: 'border-transparent bg-info text-info-foreground',
       },
     },
     defaultVariants: { variant: 'default' },

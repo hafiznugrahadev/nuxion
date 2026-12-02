@@ -4,8 +4,8 @@ import type { HTMLAttributes } from 'vue';
 import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from 'reka-ui';
 import { cn } from '~/lib/utils';
 
-// MD3 checkbox: 18dp box, 2dp rounded corners, 2dp outline unchecked; checked
-// fills primary with an on-primary check glyph. Vue 3.5's reactive props
+// Astryx checkbox: 18px box, 4px corners, strong border unchecked; checked
+// fills the accent with an on-accent check glyph. Vue 3.5's reactive props
 // rest-spread omits `class` without an extra dependency.
 const { class: _c, ...delegatedProps } = defineProps<
   CheckboxRootProps & { class?: HTMLAttributes['class'] }
@@ -22,7 +22,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
     v-bind="forwarded"
     :class="
       cn(
-        'peer size-[18px] shrink-0 rounded-[2px] border-2 border-outline outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground',
+        'peer size-[18px] shrink-0 rounded-sm border-2 border-input bg-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-error data-[state=checked]:border-accent data-[state=checked]:bg-accent-bg data-[state=checked]:text-on-accent data-[state=indeterminate]:border-accent data-[state=indeterminate]:bg-accent-bg data-[state=indeterminate]:text-on-accent',
         _c,
       )
     "

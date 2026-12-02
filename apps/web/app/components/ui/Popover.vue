@@ -4,8 +4,8 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * Generic MD3 popover surface: surface-container-high, 8dp corners, level-2
- * elevation. The default slot is the trigger (as-child); panel content is the
+ * Generic Astryx popover surface: popover fill, hairline border, 12px
+ * corners, medium shadow. The default slot is the trigger (as-child); panel content is the
  * `#content` slot.
  */
 const props = withDefaults(
@@ -30,7 +30,7 @@ const open = defineModel<boolean>('open');
         :side-offset="8"
         :class="
           cn(
-            'z-50 w-72 rounded-md bg-surface-container-high p-4 text-sm text-on-surface shadow-theme-md outline-none',
+            'z-50 w-72 rounded-lg p-4 border border-border bg-popover text-sm text-primary shadow-md outline-none',
             props.class,
           )
         "

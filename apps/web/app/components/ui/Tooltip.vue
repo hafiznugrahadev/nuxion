@@ -11,8 +11,8 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 plain tooltip: inverse-surface fill, inverse-on-surface label, 4dp
- * corners, small elevation. The default slot is the trigger; the tooltip text
+ * Astryx tooltip: popover surface, hairline border, small radius, medium
+ * shadow. The default slot is the trigger; the tooltip text
  * comes from the `text` prop or the `#content` slot.
  */
 const props = defineProps<{
@@ -34,13 +34,13 @@ const props = defineProps<{
           :side-offset="6"
           :class="
             cn(
-              'touch-target relative z-50 rounded-sm bg-inverse-surface px-2.5 py-1.5 text-xs font-medium text-inverse-on-surface shadow-theme-md',
+              'touch-target relative z-50 rounded-md border border-border bg-popover px-2.5 py-1.5 text-xs font-medium text-primary shadow-md',
               props.class,
             )
           "
         >
           <slot name="content">{{ text }}</slot>
-          <TooltipArrow class="fill-inverse-surface" :width="8" :height="4" />
+          <TooltipArrow class="fill-popover stroke-border" :width="8" :height="4" />
         </TooltipContent>
       </TooltipPortal>
     </TooltipRoot>

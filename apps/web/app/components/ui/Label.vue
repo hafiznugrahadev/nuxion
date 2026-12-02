@@ -15,7 +15,7 @@ const { class: _c, ...delegatedProps } = defineProps<
     v-bind="delegatedProps"
     :class="
       cn(
-        'select-none text-sm font-medium leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
+        'select-none text-sm font-medium leading-none text-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
         _c,
       )
     "

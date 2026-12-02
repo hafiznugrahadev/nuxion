@@ -4,31 +4,30 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '~/lib/utils';
 
 const buttonVariants = cva(
-  // `relative` anchors the state-layer pseudo-element (the utility itself
-  // must not set position — see main.css).
-  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
+  // Astryx button: hover/pressed overlays are translucent gradients layered
+  // over the fill; focus is the accent outline offset 3px. `relative` keeps
+  // call-site pseudo-elements (.touch-target) and badges anchored here.
+  'relative focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none active:scale-[0.98] motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        // MD3 filled: primary surface; hover/press state layer (on-color
-        // overlay) comes from .state-layer in main.css.
-        default: 'state-layer bg-primary text-primary-foreground',
-        // MD3 filled error.
-        destructive: 'state-layer bg-destructive text-destructive-foreground',
-        // MD3 outlined: hairline outline, primary label.
-        outline: 'state-layer border border-outline bg-transparent text-primary',
-        // MD3 filled tonal: secondary-container pair.
-        secondary: 'state-layer bg-secondary text-secondary-foreground',
-        // MD3 text button.
-        ghost: 'state-layer text-primary',
-        link: 'text-primary underline-offset-4 hover:underline',
+        default:
+          'hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] bg-accent-bg text-on-accent',
+        destructive:
+          'hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] bg-error text-on-error focus-visible:outline-(--color-error)',
+        outline:
+          'hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] border border-border-strong bg-transparent text-primary',
+        secondary:
+          'hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] bg-neutral text-primary',
+        ghost:
+          'hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] bg-transparent text-primary',
+        link: 'px-0 text-accent underline-offset-4 hover:underline active:scale-100',
       },
       size: {
-        // MD3 heights: 32 / 40 / 48 dp.
-        default: 'h-10 px-6',
-        sm: 'h-8 px-4',
-        lg: 'h-12 px-8',
-        icon: 'h-10 w-10',
+        default: 'h-(--size-element-md)',
+        sm: 'h-(--size-element-sm)',
+        lg: 'h-(--size-element-lg)',
+        icon: 'size-(--size-element-md) px-0',
       },
     },
     defaultVariants: { variant: 'default', size: 'default' },

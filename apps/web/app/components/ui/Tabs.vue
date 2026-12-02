@@ -11,9 +11,7 @@ export interface TabDef {
 }
 
 /**
- * MD3 primary tabs: fixed top row on the page/content, active tab colored
- * primary with a 3dp bottom indicator and semibold label, label-large
- * typography. Panel content per tab comes from the `#tab-{value}` slots.
+ * Astryx tabs: top row with a 2px accent indicator under the active tab. Panel content per tab comes from the `#tab-{value}` slots.
  */
 const props = defineProps<{
   tabs: TabDef[];
@@ -25,12 +23,12 @@ const model = defineModel<string>('modelValue');
 
 <template>
   <TabsRoot v-model="model" :class="cn('flex flex-col gap-4', props.class)">
-    <TabsList class="flex gap-1 border-b border-outline-variant">
+    <TabsList class="flex gap-1 border-b border-border">
       <TabsTrigger
         v-for="tab in tabs"
         :key="tab.value"
         :value="tab.value"
-        class="-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 py-2.5 text-sm font-medium text-on-surface-variant transition-colors hover:text-on-surface data-[state=active]:border-primary data-[state=active]:font-semibold data-[state=active]:text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="-mb-px inline-flex items-center gap-2 whitespace-nowrap rounded-t-md border-b-2 border-transparent px-3 py-2 text-sm font-medium text-secondary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] data-[state=active]:border-accent data-[state=active]:text-primary"
       >
         <AppIcon v-if="tab.icon" :name="tab.icon" :size="18" />
         {{ tab.label }}
@@ -40,7 +38,7 @@ const model = defineModel<string>('modelValue');
       v-for="tab in tabs"
       :key="tab.value"
       :value="tab.value"
-      class="text-sm text-on-surface outline-none"
+      class="text-sm text-primary outline-none"
     >
       <slot :name="`tab-${tab.value}`" />
     </TabsContent>

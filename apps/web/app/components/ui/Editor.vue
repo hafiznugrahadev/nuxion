@@ -17,7 +17,7 @@ import {
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 WYSIWYG editor (tiptap v3). Outlined-field chrome, toolbar of icon
+ * Astryx WYSIWYG editor (tiptap v3). Outlined-field chrome, toolbar of icon
  * toggles (aria-pressed → secondary-container tonal, never data-state: the
  * toolbar buttons are not as-child merged, but aria-pressed stays the
  * collision-proof convention), undo/redo, and image upload through the
@@ -217,7 +217,7 @@ async function onImageChange(ev: Event) {
     v-bind="containerAttrs"
     :class="
       cn(
-        'w-full overflow-hidden rounded-sm border border-outline bg-transparent focus-within:border-primary focus-within:ring-1 focus-within:ring-primary',
+        'w-full overflow-hidden rounded-md border border-input bg-surface focus-within:outline-2 focus-within:outline-offset-[3px] focus-within:outline-(--color-accent)',
         disabled && 'pointer-events-none opacity-50',
         props.class,
       )
@@ -227,7 +227,7 @@ async function onImageChange(ev: Event) {
       <!-- Toolbar: ikon toggle pressed = tonal secondary-container (aria-pressed). -->
       <div
         v-if="editor"
-        class="flex flex-wrap items-center gap-0.5 border-b border-outline-variant p-1.5"
+        class="flex flex-wrap items-center gap-0.5 border-b border-border p-1.5"
         role="toolbar"
         :aria-label="'Text formatting'"
       >
@@ -235,7 +235,7 @@ async function onImageChange(ev: Event) {
           v-for="tool in tools"
           :key="tool.label"
           type="button"
-          class="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface-variant/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container"
+          class="touch-target relative flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) aria-pressed:bg-neutral aria-pressed:text-primary"
           :aria-label="tool.label"
           :aria-pressed="tool.isActive ? tool.isActive() : undefined"
           :data-testid="`editor-${tool.label.toLowerCase().replace(/\s+/g, '-')}`"
@@ -244,12 +244,12 @@ async function onImageChange(ev: Event) {
         >
           <AppIcon :name="tool.icon" :size="18" />
         </button>
-        <span class="mx-1 h-5 w-px bg-outline-variant" aria-hidden="true" />
+        <span class="mx-1 h-5 w-px bg-border" aria-hidden="true" />
         <Fieldset :label="t('editor.imageLabel')" :error="imageError" label-class="sr-only">
           <template #default="{ id, describedBy, invalid }">
             <button
               type="button"
-              class="touch-target relative flex h-8 w-8 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface-variant/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="touch-target relative flex h-8 w-8 items-center justify-center rounded-md text-secondary transition-colors hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent)"
               :aria-label="t('editor.imageLabel')"
               :aria-describedby="describedBy"
               :aria-invalid="invalid"
@@ -279,7 +279,7 @@ async function onImageChange(ev: Event) {
       <EditorContent :editor="editor" class="px-4 py-3" :style="{ minHeight: props.minHeight }" />
       <template #fallback>
         <div class="px-4 py-3" :style="{ minHeight: props.minHeight }">
-          <div class="h-4 w-2/3 animate-pulse rounded-sm bg-surface-container-highest" />
+          <div class="h-4 w-2/3 animate-pulse rounded-sm bg-skeleton" />
         </div>
       </template>
     </ClientOnly>

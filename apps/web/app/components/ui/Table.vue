@@ -17,9 +17,9 @@ export interface SortState {
 }
 
 /**
- * The reusable MD3 data table — deliberately BARE: no card wrapper, no title,
+ * The reusable Astryx data table — deliberately BARE: no card wrapper, no title,
  * page-level chrome belongs to PageHeading. It sits straight on the page
- * surface (header divider top/bottom, row dividers, state-layer hover).
+ * surface (header divider top/bottom, row dividers, overlay hover).
  *
  * The optional `#heading` slot is for the rare case of multiple tables under
  * one page heading (e.g. two related tables in a single menu) — pass your own
@@ -81,18 +81,18 @@ const keyOf = (row: T, i: number) => String(cellOf(row, props.rowKey ?? 'id') ??
     <div class="w-full overflow-x-auto">
       <table class="w-full caption-bottom text-sm">
         <thead>
-          <tr class="border-y border-outline-variant">
+          <tr class="border-y border-border">
             <th
               v-for="col in columns"
               :key="col.key"
               :aria-sort="ariaSort(col)"
-              class="px-4 py-3 text-xs font-medium text-on-surface-variant"
+              class="px-4 py-3 text-xs font-medium text-secondary"
               :class="col.align === 'right' ? 'text-right' : 'text-left'"
             >
               <button
                 v-if="col.sortable"
                 type="button"
-                class="touch-target group relative inline-flex items-center gap-1 rounded-sm font-medium text-on-surface-variant transition-colors hover:text-foreground [--touch-slop:-4px]"
+                class="touch-target group relative inline-flex items-center gap-1 rounded-sm font-medium text-secondary transition-colors hover:text-primary [--touch-slop:-4px]"
                 @click="toggleSort(col)"
               >
                 {{ col.label }}
@@ -115,16 +115,16 @@ const keyOf = (row: T, i: number) => String(cellOf(row, props.rowKey ?? 'id') ??
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-outline-variant">
+        <tbody class="divide-y divide-border">
           <tr
             v-for="(row, i) in rows"
             :key="keyOf(row, i)"
-            class="transition-colors hover:bg-on-surface/8"
+            class="transition-colors hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))]"
           >
             <td
               v-for="col in columns"
               :key="col.key"
-              class="px-4 py-3.5 text-on-surface"
+              class="px-4 py-3.5 text-primary"
               :class="col.align === 'right' ? 'text-right' : 'text-left'"
             >
               <slot :name="`cell-${col.key}`" :row="row" :value="cellOf(row, col.key)">

@@ -4,8 +4,8 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 surface on hover: surface-container-high, 8dp corners, level-2
- * elevation. The default slot is the trigger; content goes in `#content`.
+ * Astryx surface on hover: popover fill, hairline border, 12px corners,
+ * medium shadow. The default slot is the trigger; content goes in `#content`.
  */
 const props = withDefaults(
   defineProps<{
@@ -25,7 +25,7 @@ const props = withDefaults(
         :side-offset="8"
         :class="
           cn(
-            'z-50 w-72 rounded-md bg-surface-container-high p-4 text-sm text-on-surface shadow-theme-md outline-none',
+            'z-50 w-72 rounded-lg p-4 border border-border bg-popover text-sm text-primary shadow-md outline-none',
             props.class,
           )
         "

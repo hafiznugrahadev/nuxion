@@ -11,8 +11,7 @@ export interface ToggleOption {
 }
 
 /**
- * MD3 connected toggle set: pill group where the pressed items take the
- * secondary-container tonal fill (filter/selection semantics).
+ * Astryx toggle set: pressed items take the neutral fill (filter/selection semantics).
  */
 const props = withDefaults(
   defineProps<{
@@ -46,7 +45,7 @@ const model = defineModel<string | string[]>('modelValue');
       :key="opt.value"
       :value="opt.value"
       v-bind="controlAria()"
-      class="touch-target relative inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium text-on-surface-variant outline-none transition-colors hover:bg-on-surface-variant/10 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-secondary-container aria-pressed:text-on-secondary-container"
+      class="touch-target relative inline-flex items-center gap-2 px-3 text-sm font-medium rounded-md text-secondary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] active:scale-[0.98] motion-reduce:transform-none aria-pressed:bg-neutral aria-pressed:text-primary h-(--size-element-md)"
     >
       <AppIcon v-if="opt.icon" :name="opt.icon" :size="18" />
       {{ opt.label }}

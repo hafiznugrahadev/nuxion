@@ -20,8 +20,8 @@ export interface DropdownMenuItemDef {
 }
 
 /**
- * MD3 menu on a trigger slot: surface-container-high, 8dp corners, level-2
- * elevation, state-layer hover on items, optional section label + dividers.
+ * Astryx menu on a trigger slot: popover surface, hairline border, 12px
+ * corners, medium shadow, overlay highlight on items, optional section label + dividers.
  */
 const props = defineProps<{
   items: DropdownMenuItemDef[];
@@ -44,29 +44,26 @@ const open = defineModel<boolean>('open');
         :side-offset="6"
         :class="
           cn(
-            'z-50 min-w-48 rounded-md bg-surface-container-high p-1.5 shadow-theme-md',
+            'z-50 min-w-48 rounded-lg border border-border bg-popover p-1.5 shadow-md',
             props.class,
           )
         "
       >
-        <DropdownMenuLabel
-          v-if="label"
-          class="px-3 pb-1 pt-1.5 text-xs font-medium text-on-surface-variant"
-        >
+        <DropdownMenuLabel v-if="label" class="px-3 pb-1 pt-1.5 text-xs font-medium text-secondary">
           {{ label }}
         </DropdownMenuLabel>
         <DropdownMenuItem
           v-for="item in items"
           :key="item.label"
           :disabled="item.disabled"
-          class="flex cursor-pointer select-none items-center gap-2.5 rounded-sm px-3 py-2 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-on-surface-variant/10"
-          :class="item.danger ? 'text-error data-[highlighted]:bg-error/10' : 'text-on-surface'"
+          class="flex cursor-pointer select-none items-center gap-2.5 rounded-md px-3 py-2 text-sm outline-none transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] data-[highlighted]:outline-2 data-[highlighted]:-outline-offset-2 data-[highlighted]:outline-(--color-accent)"
+          :class="item.danger ? 'text-error data-[highlighted]:bg-error-muted' : 'text-primary'"
           @select="emit('select', item)"
         >
           <AppIcon v-if="item.icon" :name="item.icon" :size="18" />
           {{ item.label }}
         </DropdownMenuItem>
-        <DropdownMenuSeparator v-if="$slots.footer" class="my-1 h-px bg-outline-variant" />
+        <DropdownMenuSeparator v-if="$slots.footer" class="my-1 h-px bg-border" />
         <slot name="footer" />
       </DropdownMenuContent>
     </DropdownMenuPortal>

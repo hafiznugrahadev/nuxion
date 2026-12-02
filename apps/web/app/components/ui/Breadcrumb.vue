@@ -15,13 +15,13 @@ const props = defineProps<{ items: Crumb[]; class?: string }>();
         <NuxtLink
           v-if="item.to && i < items.length - 1"
           :to="item.to"
-          class="text-muted-foreground transition-colors hover:text-foreground"
+          class="rounded-sm text-secondary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:text-primary"
         >
           {{ item.label }}
         </NuxtLink>
         <span
           v-else
-          class="text-foreground"
+          class="text-primary"
           :aria-current="i === items.length - 1 ? 'page' : undefined"
         >
           {{ item.label }}
@@ -30,7 +30,7 @@ const props = defineProps<{ items: Crumb[]; class?: string }>();
           v-if="i < items.length - 1"
           name="chevron_right"
           :size="16"
-          class="shrink-0 text-muted-foreground"
+          class="shrink-0 text-secondary"
         />
       </li>
     </ol>

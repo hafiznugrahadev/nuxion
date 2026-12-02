@@ -4,7 +4,8 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 avatar: circular image with an initials fallback on primary-container.
+ * Astryx avatar: circular image with an initials fallback on a muted accent
+ * fill.
  * Pass `initials` explicitly or let it derive from `alt`.
  */
 const props = withDefaults(
@@ -31,10 +32,12 @@ const fallback = computed(
 </script>
 
 <template>
-  <AvatarRoot :class="cn('flex h-10 w-10 shrink-0 overflow-hidden rounded-full', props.class)">
+  <AvatarRoot
+    :class="cn('flex size-(--size-element-md) shrink-0 overflow-hidden rounded-full', props.class)"
+  >
     <AvatarImage v-if="src" :src="src" :alt="alt" class="h-full w-full object-cover" />
     <AvatarFallback
-      class="flex h-full w-full items-center justify-center bg-primary-container text-sm font-semibold text-on-primary-container"
+      class="flex h-full w-full items-center justify-center bg-accent-muted text-sm font-semibold text-primary"
     >
       {{ fallback }}
     </AvatarFallback>

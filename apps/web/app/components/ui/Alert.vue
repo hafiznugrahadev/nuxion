@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 tonal notice (banner-like): tinted container + status ink, one icon,
+ * Astryx notice (banner-like): muted status container + readable ink, one icon,
  * title and optional description.
  */
 const alertVariants = cva(
@@ -12,11 +12,11 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        // Tonal pairs per status; same ink in both themes keeps AA contrast.
-        info: 'bg-secondary-container text-on-secondary-container',
-        success: 'bg-success/12 text-success',
-        warning: 'bg-warning/15 text-warning',
-        error: 'bg-error-container text-on-error-container',
+        // Muted status fill with primary ink keeps AA contrast in both themes.
+        info: 'border border-border bg-muted text-primary',
+        success: 'border border-success bg-success-muted text-primary',
+        warning: 'border border-warning bg-warning-muted text-primary',
+        error: 'border border-error bg-error-muted text-primary',
       },
     },
     defaultVariants: { variant: 'info' },

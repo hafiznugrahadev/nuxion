@@ -2,7 +2,7 @@
 import type { ConfirmOptions } from '~/composables/useConfirm';
 
 /**
- * Global host for useConfirm(): one shared MD3 AlertDialog for the whole app.
+ * Global host for useConfirm(): one shared Astryx AlertDialog for the whole app.
  * Mount once (app.vue); never use this component directly at call sites —
  * call `useConfirm().confirm({ … })` instead.
  */

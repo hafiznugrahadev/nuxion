@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'vue';
 import { cn } from '~/lib/utils';
 
 /**
- * MD3 outlined text field base. Optional `prefixIcon` (Lucide icon name)
+ * Astryx text input base. Optional `prefixIcon` (Lucide icon name)
  * renders a non-interactive leading glyph with matching inset padding.
  */
 const props = defineProps<{ class?: HTMLAttributes['class']; prefixIcon?: string }>();
@@ -14,7 +14,7 @@ const model = defineModel<string | number>();
 defineOptions({ inheritAttrs: false });
 
 const BASE =
-  'flex h-10 w-full rounded-sm border border-outline bg-transparent px-4 text-sm text-foreground transition-colors placeholder:text-on-surface-variant/85 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50';
+  'flex h-(--size-element-md) w-full rounded-md border border-input bg-surface px-3 text-sm text-primary transition-colors duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none placeholder:text-secondary focus:outline-2 focus:outline-offset-[3px] focus:outline-(--color-accent) aria-invalid:border-error aria-invalid:outline-(--color-error) disabled:cursor-not-allowed disabled:opacity-50';
 </script>
 
 <template>
@@ -22,7 +22,7 @@ const BASE =
     <AppIcon
       :name="prefixIcon"
       :size="18"
-      class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
+      class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-secondary"
     />
     <input v-bind="$attrs" v-model="model" :class="cn(BASE, 'pl-10', props.class)" />
   </div>

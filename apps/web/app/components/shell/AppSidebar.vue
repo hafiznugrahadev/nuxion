@@ -24,6 +24,7 @@ const items: NavItem[] = [
   { label: 'nav.settings', to: '/admin/settings', icon: 'settings', adminOnly: true },
   { label: 'nav.fieldsDemo', to: '/admin/demo/fields', icon: 'science' },
   { label: 'nav.componentsDemo', to: '/admin/demo/components', icon: 'widgets' },
+  { label: 'nav.astryxDemo', to: '/admin/demo/astryx', icon: 'palette' },
 ];
 
 // Auth roles are only known on the client (the access token lives in memory), so

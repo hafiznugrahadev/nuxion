@@ -11,7 +11,8 @@
     "profile": "Profile",
     "signOut": "Sign out",
     "login": "Login",
-    "settings": "Settings"
+    "settings": "Settings",
+    "astryxDemo": "Astryx demo"
   },
   "auth": {
     "email": "Email",
@@ -523,5 +524,17 @@
     "imageTooLarge": "Image must be under {max} MB.",
     "uploadFailed": "Image upload failed.",
     "label": "Rich text editor"
+  },
+  "astryxDemo": {
+    "title": "Astryx demo",
+    "subtitle": "System tokens from the Astryx neutral theme, rendered through the Tailwind bridge.",
+    "surfaces": "Surfaces",
+    "surfacesHint": "Background roles with the text color each one pairs with.",
+    "status": "Status",
+    "type": "Type scale",
+    "typeHint": "Figtree at the app density (15px root).",
+    "sample": "The quick brown fox",
+    "shape": "Shape",
+    "elevation": "Elevation"
   }
 }

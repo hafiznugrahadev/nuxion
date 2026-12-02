@@ -235,7 +235,7 @@ function showToast() {
                 type="range"
                 min="0"
                 max="100"
-                class="w-full accent-[var(--primary)]"
+                class="w-full accent-[var(--color-accent)]"
                 aria-label="Progress value"
               />
             </template>

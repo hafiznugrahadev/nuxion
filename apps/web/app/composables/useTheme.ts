@@ -1,7 +1,8 @@
 /**
  * Appearance mode: 'system' | 'light' | 'dark'.
  *
- * The MD3 scheme resolves under [data-theme='light'|'dark'] on <html>, so the
+ * The Astryx reset maps [data-theme='light'|'dark'] on <html> to
+ * color-scheme, which resolves every light-dark() token, so the
  * RESOLVED theme always lives in that attribute; `mode` is what the user
  * picked. 'system' follows the OS `prefers-color-scheme` and reacts live to
  * OS theme changes while the app is open. The legacy `.dark` class is kept in

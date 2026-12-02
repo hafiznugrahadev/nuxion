@@ -45,7 +45,7 @@ const model = defineModel<string | string[]>('modelValue');
       :key="opt.value"
       :value="opt.value"
       v-bind="controlAria()"
-      class="touch-target relative inline-flex items-center gap-2 px-3 text-sm font-medium rounded-md text-secondary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] active:scale-[0.98] motion-reduce:transform-none aria-pressed:bg-neutral aria-pressed:text-primary h-(--size-element-md)"
+      class="touch-target relative inline-flex items-center gap-2 px-3 text-sm font-medium rounded-md text-secondary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) transition-[background-color,color,scale,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))] active:scale-[0.98] motion-reduce:active:scale-100 aria-pressed:bg-neutral aria-pressed:text-primary h-(--size-element-md)"
     >
       <AppIcon v-if="opt.icon" :name="opt.icon" :size="18" />
       {{ opt.label }}

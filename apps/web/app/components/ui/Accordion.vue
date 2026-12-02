@@ -40,7 +40,7 @@ const props = withDefaults(
     >
       <AccordionHeader class="flex">
         <AccordionTrigger
-          class="group flex flex-1 items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) focus-visible:-outline-offset-2 transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))]"
+          class="group flex flex-1 items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-(--color-accent) focus-visible:-outline-offset-2 transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none hover:bg-[linear-gradient(var(--color-overlay-hover),var(--color-overlay-hover))] active:bg-[linear-gradient(var(--color-overlay-pressed),var(--color-overlay-pressed))]"
         >
           {{ item.title }}
           <AppIcon
@@ -51,7 +51,7 @@ const props = withDefaults(
         </AccordionTrigger>
       </AccordionHeader>
       <AccordionContent
-        class="overflow-hidden text-sm text-secondary data-[state=closed]:animate-[accordion-up_200ms_ease-emphasized] data-[state=open]:animate-[accordion-down_200ms_ease-emphasized]"
+        class="overflow-hidden text-sm text-secondary data-[state=closed]:animate-[accordion-up_200ms_var(--ease-emphasized)] data-[state=open]:animate-[accordion-down_200ms_var(--ease-emphasized)]"
       >
         <div class="border-t border-border px-4 py-3.5">
           <slot :name="`body-${item.value}`" :item="item">{{ item.content }}</slot>

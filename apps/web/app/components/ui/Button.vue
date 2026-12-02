@@ -7,7 +7,7 @@ const buttonVariants = cva(
   // Astryx button: hover/pressed overlays are translucent gradients layered
   // over the fill; focus is the accent outline offset 3px. `relative` keeps
   // call-site pseudo-elements (.touch-target) and badges anchored here.
-  'relative focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-[background-color,color,transform,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none active:scale-[0.98] motion-reduce:transform-none disabled:pointer-events-none disabled:opacity-50',
+  'relative focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-(--color-accent) inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium transition-[background-color,color,scale,opacity] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:transition-none active:scale-[0.98] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {

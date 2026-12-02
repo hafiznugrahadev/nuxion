@@ -20,7 +20,7 @@ const props = withDefaults(
 <template>
   <ProgressRoot
     :model-value="props.modelValue"
-    class="relative h-1 w-full overflow-hidden rounded-full bg-track"
+    class="relative h-1 w-full overflow-hidden rounded-full bg-muted"
     :class="cn(props.class)"
   >
     <ProgressIndicator

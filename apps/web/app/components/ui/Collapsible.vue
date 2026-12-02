@@ -25,7 +25,7 @@ const open = defineModel<boolean>('open', { default: false });
       />
     </CollapsibleTrigger>
     <CollapsibleContent
-      class="overflow-hidden data-[state=closed]:animate-[collapsible-up_200ms_ease-emphasized] data-[state=open]:animate-[collapsible-down_200ms_ease-emphasized]"
+      class="overflow-hidden data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-emphasized)] data-[state=open]:animate-[collapsible-down_200ms_var(--ease-emphasized)]"
     >
       <div class="pb-3 pt-1 text-sm text-secondary">
         <slot />
